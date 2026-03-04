@@ -1,0 +1,184 @@
+/* Base */
+
+/*
+Alumno: Angel Leonrado Saenz Snachez 
+1-DAM
+EXAMEN LENGUAJE DE MARCAS-CORRECION CSS (GRID-FLEX Y MEDIA QUERIES)
+4-2-2026
+*/
+
+
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+
+:root {
+    --bg: #0f1216;
+    --panel: #141a21;
+    --text: #e7edf5;
+    --muted: #a9b6c7;
+    --line: #263040;
+    --accent: #7dd3fc;
+}
+
+.page {
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+/* Topbar con FLEX */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.brand__mark { color: var(--accent); }
+.brand__title { margin: 0; font-size: 18px; }
+
+.menu {
+    display: flex;
+    gap: 14px;
+    color: var(--muted);
+}
+
+/* =======================
+    Layout general con GRID AREAS
+    ======================= */
+
+.shell {
+    display: grid;
+
+    /* móvil: 1 columna */
+    grid-template-areas:
+    "filters"
+    "content";
+
+    grid-template-rows: 1fr;
+
+    gap: 16px;
+    padding: 16px;
+}
+
+.filters {
+    grid-area: filters;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px;
+}
+
+.content {
+    grid-area: content;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px;
+}
+
+.panel__title { margin: 0 0 12px; font-size: 16px; }
+.field { display: grid; gap: 6px; margin-bottom: 10px; color: var(--muted); }
+input, select { padding: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); }
+
+/* Cards en GRID fluido */
+.cards {
+    display: grid;
+    min-width: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+/* Card con GRID interno usando AREAS */
+.card {
+    border: 1px solid var(--line);
+    padding: 14px;
+    background: #0d1117;
+
+    display: grid;
+
+    grid-template-areas:
+    "head"
+    "desc"
+    "foot";
+
+    grid-template-rows: auto 1fr auto;
+
+    gap: 10px;
+}
+
+.card__head {
+    grid-area: head;
+
+    /* FLEX para título y tag */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.card__title { margin: 0; font-size: 16px; }
+
+.tag {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.card__desc {
+    align-items: desc;
+    margin: 0;
+    color: var(--muted);
+}
+
+.card__foot {
+    grid-area: foot;
+
+    /* FLEX para meta a la izquierda y acciones a la derecha */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.meta { color: var(--muted); font-size: 13px; }
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* Botones */
+.btn {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.btn--ghost { color: var(--muted); }
+.btn--primary { border-color: var(--accent); color: var(--accent); }
+
+/* Media query: ≥700px, dos columnas usando AREAS */
+@media (width: 700px) {
+    .shell {
+        grid-template-areas: "filters content";
+        grid-template-columns: 280px 1fr;
+        align-items: start;
+    }
+}
+
+/**/

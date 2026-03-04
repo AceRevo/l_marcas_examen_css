@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tablón de Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body class="page">
+    <header class="topbar">
+        <div class="brand">
+        <span class="brand__mark">▦</span>
+        <h1 class="brand__title">Eventos</h1>
+        </div>
+
+        <nav class="menu">
+        <a href="#">Hoy</a>
+        <a href="#">Semana</a>
+        <a href="#">Ciudades</a>
+        </nav>
+    </header>
+
+    <div class="shell">
+        <aside class="filters">
+        <h2 class="panel__title">Filtros</h2>
+
+        <form class="form" action="#" method="get">
+            <label class="field">
+            Ciudad
+            <select>
+                <option>Todas</option>
+                <option>Madrid</option>
+                <option>Barcelona</option>
+                <option>Valencia</option>
+            </select>
+            </label>
+
+            <label class="field">
+            Fecha
+            <input type="date">
+            </label>
+
+            <label class="field">
+            Buscar
+            <input type="search" placeholder="Concierto, taller...">
+            </label>
+
+            <button type="submit" class="btn">Aplicar</button>
+        </form>
+        </aside>
+
+        <main class="content">
+        <section class="cards">
+            <article class="card">
+            <div class="card__head">
+                <h3 class="card__title">Taller de UX</h3>
+                <span class="tag">Gratis</span>
+            </div>
+            <p class="card__desc">
+                Introducción práctica a prototipado y tests rápidos.
+            </p>
+            <div class="card__foot">
+                <span class="meta">Madrid · 18:00</span>
+                <div class="actions">
+                <button class="btn btn--ghost" type="button">Ver</button>
+                <button class="btn btn--primary" type="button">Reservar</button>
+                </div>
+            </div>
+            </article>
+
+            <article class="card">
+            <div class="card__head">
+                <h3 class="card__title">Concierto Indie</h3>
+                <span class="tag">Entradas</span>
+            </div>
+            <p class="card__desc">
+                Sala pequeña, aforo limitado. Apertura 20:30.
+            </p>
+            <div class="card__foot">
+                <span class="meta">Barcelona · 21:00</span>
+                <div class="actions">
+                <button class="btn btn--ghost" type="button">Ver</button>
+                <button class="btn btn--primary" type="button">Comprar</button>
+                </div>
+            </div>
+            </article>
+
+            <article class="card">
+            <div class="card__head">
+                <h3 class="card__title">Meetup Java</h3>
+                <span class="tag">Networking</span>
+            </div>
+            <p class="card__desc">
+                Charla + networking. Tema: testing y arquitectura.
+            </p>
+            <div class="card__foot">
+                <span class="meta">Valencia · 19:30</span>
+                <div class="actions">
+                <button class="btn btn--ghost" type="button">Ver</button>
+                <button class="btn btn--primary" type="button">Apuntarme</button>
+                </div>
+            </div>
+            </article>
+        </section>
+        </main>
+    </div>
+    </body>
+</html>
